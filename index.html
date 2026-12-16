@@ -3,89 +3,116 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Mini-libreria — Settimana VII</title>
+        <title>Mini-libreria</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
         <link rel="stylesheet" href="assets/css/style.css">
         <script type="module" src="assets/js/script.js"></script>
     </head>
 
-    <body>
-
-        <header class="site-header">
-            <div class="header-row">
-                <div>
-                    <h1>La mia libreria</h1>
-                    <p>Cerca su Open Library, accedi al tuo profilo, salva e aggiungi i tuoi libri.</p>
+    <body class="bg-body-tertiary">
+        <!-- Navbar / Header -->
+        <header class="navbar navbar-expand-lg bg-primary-subtle border-bottom py-3 mb-4 shadow-sm">
+            <div class="container">
+                <div class="w-100 text-center">
+                    <h1 class="h3 mb-1 fw-bold">
+                        <i class="bi bi-book-half me-2 text-primary"></i>La mia libreria
+                    </h1>
+                    <p class="mb-0 text-body-secondary small">
+                        Cerca su Open Library, accedi al tuo profilo, salva e aggiungi i tuoi libri.
+                    </p>
                 </div>
-                <div id="auth-box" class="auth-box"></div>
             </div>
         </header>
 
-        <main class="container">
-            <section id="profilo-section" class="profilo-section form-section" hidden>
-                <h2>Il tuo profilo</h2>
-                <div id="profilo" class="profilo"></div>
-            </section>
+        <main class="container main-container pb-5">
+            <!-- Sezione cerca su open library -->
+            <section class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 card-title mb-3">
+                        <i class="bi bi-search me-2 text-primary"></i>Cerca
+                    </h2>
 
-            <section class="cerca-section form-section">
-                <h2>Cerca</h2>
-                <div class="campo">
-                    <label for="cerca">Titolo o autore</label>
-                    <input type="text" id="cerca" name="cerca" placeholder="es. Harry Potter, Orwell">
+                    <div class="mb-2">
+                        <label for="cerca" class="form-label fw-semibold">Titolo o autore</label>
+                        <input type="text" id="cerca" name="cerca" class="form-control" placeholder="es. Harry Potter, Orwell">
+                    </div>
+
+                    <div id="spinner" class="d-flex align-items-center gap-2 text-primary mt-3" hidden>
+                        <div class="spinner-border spinner-border-sm" role="status"></div>
+                        <span class="small">Caricamento in corso...</span>
+                    </div>
+
+                    <div id="errore" class="alert alert-danger mt-3 mb-0" role="alert" hidden></div>
+
+                    <ul id="risultati" class="list-group mt-3">
+                        <!-- popolato da TypeScript -->
+                    </ul>
                 </div>
-
-                <div id="spinner" class="spinner" hidden>Caricamento in corso...</div>
-                <div id="errore" class="alert alert-danger" hidden></div>
-                <ul id="risultati" class="risultati">
-                    <!-- popolato da JavaScript -->
-                </ul>
             </section>
 
-            <section class="form-section">
-                <h2>Aggiungi un libro</h2>
-                <form id="aggiungi-libro" class="form">
-
-                    <div class="campo">
-                        <label for="titolo">Titolo</label>
-                        <input type="text" id="titolo" name="titolo" required>
-                    </div>
-
-                    <div class="campo">
-                        <label for="autore">Autore</label>
-                        <input type="text" id="autore" name="autore" required>
-                    </div>
-
-                    <div class="campo">
-                        <label for="anno">Anno</label>
-                        <input type="number" id="anno" name="anno" required>
-                    </div>
-
-                    <div class="campo">
-                        <label for="formato">Formato</label>
-                        <select id="formato" name="formato">
-                            <option value="cartaceo">Cartaceo</option>
-                            <option value="digitale">Digitale</option>
-                        </select>
-                    </div>
-
-                    <div class="campo campo-condizionale" id="campo-dimensione" hidden>
-                        <label for="dimensione">Dimensione (MB)</label>
-                        <input type="number" id="dimensione" name="dimensione" step="0.1">
-                    </div>
-
-                    <button type="submit" class="btn-primary">Aggiungi</button>
-                </form>
-            </section>
-
-            <section class="lista-section">
-                <div class="lista-header">
-                    <h2>I tuoi libri (<span id="contatore">0</span>)</h2>
-                    <button id="svuota-tutto" class="btn-svuota">Svuota tutto</button>
+            <!-- Sezione aggiungi libro manualmente -->
+            <section class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 card-title mb-3">
+                        <i class="bi bi-plus-circle me-2 text-primary"></i>Aggiungi un libro
+                    </h2>
+                    
+                    <form id="aggiungi-libro" class="form">
+                        <div class="col-md-6">
+                            <label for="titolo" class="form-label fw-semibold">Titolo</label>
+                            <input type="text" id="titolo" name="titolo" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="autore" class="form-label fw-semibold">Autore</label>
+                            <input type="text" id="autore" name="autore" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="anno" class="form-label fw-semibold">Anno</label>
+                            <input type="number" id="anno" name="anno" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="formato" class="form-label fw-semibold">Formato</label>
+                            <select id="formato" name="formato" class="form-select">
+                                <option value="cartaceo">Cartaceo</option>
+                                <option value="digitale">Digitale</option>
+                            </select>
+                        </div>
+                        <br />
+                        <div class="col-md-4" id="campo-dimensione" hidden>
+                            <label for="dimensione" class="form-label fw-semibold">Dimensione (MB)</label>
+                            <input type="number" id="dimensione" name="dimensione" step="0.1" class="form-control">
+                        </div>
+                        <br />
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-bookmark-plus me-1"></i> Aggiungi
+                            </button>
+                        </div>
+                    </form>
                 </div>
-                <p class="info-storage">I libri sono salvati nel browser e sopravvivono al refresh.</p>
-                <ul id="lista-libri" class="lista-libri">
-                    <!-- popolato da JavaScript -->
+            </section>
+
+            <!-- Sezione lista libri salvati -->
+            <section class="mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h4 mb-0">
+                        I tuoi libri <span id="contatore" class="badge bg-primary rounded-pill ms-1">0</span>
+                    </h2>
+                    <button id="svuota-tutto" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-trash3 me-1"></i> Svuota tutto
+                    </button>
+                </div>
+                <p class="text-body-secondary fst-italic small mb-3">
+                    I libri sono salvati nel browser e sopravvivono al refresh.
+                </p>
+                <ul id="lista-libri" class="list-group shadow-sm">
+                    <!-- popolato da TypeScript -->
                 </ul>
             </section>
         </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
     </body>
 </html>
